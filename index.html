@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Finance Tracker</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <h1>Student Finance Tracker</h1>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#records">Records</a></li>
+        <li><a href="#add-edit">Add / Edit</a></li>
+        <li><a href="#settings">Settings</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <section id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About</h2>
+      <p>Track your student spending across categories like Food, Books, and Transport.</p>
+      <p>Contact: <a href="https://github.com/tmaulidi-arch" target="_blank">tmaulidi-arch on GitHub</a></p>
+    </section>
+
+    <section id="dashboard" aria-labelledby="dashboard-heading">
+      <h2 id="dashboard-heading">Dashboard</h2>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Total records</span>
+          <span class="stat-value" id="stat-total">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Total spent</span>
+          <span class="stat-value" id="stat-sum">$0.00</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Top category</span>
+          <span class="stat-value" id="stat-top-cat">—</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Last 7 days</span>
+          <span class="stat-value" id="stat-week">$0.00</span>
+        </div>
+      </div>
+
+      <div class="cap-section">
+        <label for="budget-cap">Monthly budget cap ($)</label>
+        <input type="number" id="budget-cap" min="0" step="0.01" placeholder="e.g. 500" />
+        <button id="btn-set-cap" type="button">Set cap</button>
+        <div id="cap-status" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="chart-container">
+        <p class="chart-title">Spending — last 7 days</p>
+        <div id="bar-chart" class="bar-chart" aria-label="Bar chart of spending over last 7 days"></div>
+      </div>
+    </section>
+
+    <section id="records" aria-labelledby="records-heading">
+      <h2 id="records-heading">Records</h2>
+
+      <div class="search-bar">
+        <label for="search-input">Regex search</label>
+        <input type="text" id="search-input" placeholder="e.g. coffee|tea" aria-describedby="search-error" />
+        <label class="inline-label">
+          <input type="checkbox" id="case-toggle" /> Case sensitive
+        </label>
+        <span id="search-error" class="error-msg" role="alert" aria-live="assertive"></span>
+      </div>
+
+      <div class="sort-controls" role="group" aria-label="Sort records">
+        <span>Sort by:</span>
+        <button data-sort="date">Date</button>
+        <button data-sort="description">A–Z</button>
+        <button data-sort="amount">Amount</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="records-table" aria-label="Transactions table">
+          <thead>
+            <tr>
+              <th scope="col">Description</th>
+              <th scope="col">Amount</th>
+              <th scope="col">Category</th>
+              <th scope="col">Date</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="records-body"></tbody>
+        </table>
+      </div>
+
+      <p id="empty-msg" class="empty-msg" hidden>No records yet. Add one below.</p>
+    </section>
+
+    <section id="add-edit" aria-labelledby="form-heading">
+      <h2 id="form-heading">Add record</h2>
+
+      <div role="status" id="form-status" aria-live="polite"></div>
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="f-desc">Description</label>
+          <input type="text" id="f-desc" autocomplete="off" aria-describedby="e-desc" />
+          <span id="e-desc" class="error-msg" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="f-amount">Amount ($)</label>
+          <input type="text" id="f-amount" inputmode="decimal" aria-describedby="e-amount" />
+          <span id="e-amount" class="error-msg" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="f-category">Category</label>
+          <select id="f-category" aria-describedby="e-category">
+            <option value="">Select category</option>
+            <option>Food</option>
+            <option>Books</option>
+            <option>Transport</option>
+            <option>Entertainment</option>
+            <option>Fees</option>
+            <option>Other</option>
+          </select>
+          <span id="e-category" class="error-msg" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="f-date">Date (YYYY-MM-DD)</label>
+          <input type="text" id="f-date" placeholder="2025-09-29" aria-describedby="e-date" />
+          <span id="e-date" class="error-msg" role="alert"></span>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button id="btn-save" type="button">Save record</button>
+        <button id="btn-cancel" type="button" class="secondary">Cancel</button>
+      </div>
+
+      <input type="hidden" id="edit-id" />
+    </section>
+
+    <section id="settings" aria-labelledby="settings-heading">
+      <h2 id="settings-heading">Settings</h2>
+
+      <div class="settings-grid">
+
+        <div class="field">
+          <label for="base-currency">Base currency</label>
+          <select id="base-currency">
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="rate-eur">USD to EUR rate</label>
+          <input type="text" id="rate-eur" value="0.92" />
+        </div>
+
+        <div class="field">
+          <label for="rate-gbp">USD to GBP rate</label>
+          <input type="text" id="rate-gbp" value="0.79" />
+        </div>
+
+      </div>
+
+      <div class="settings-actions">
+        <button id="btn-export" type="button">Export JSON</button>
+        <label class="btn" for="btn-import">Import JSON
+          <input type="file" id="btn-import" accept=".json" hidden />
+        </label>
+        <button id="btn-save-settings" type="button">Save settings</button>
+      </div>
+
+      <div role="status" id="settings-status" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Student Finance Tracker — Responsive UI Assignment</p>
+  </footer>
+
+  <script type="module" src="scripts/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "rec_0001",
+    "description": "Lunch at cafeteria",
+    "amount": "12.50",
+    "category": "Food",
+    "date": "2025-09-25",
+    "createdAt": "2025-09-25T10:00:00.000Z",
+    "updatedAt": "2025-09-25T10:00:00.000Z"
+  },
+  {
+    "id": "rec_0002",
+    "description": "Chemistry textbook",
+    "amount": "89.99",
+    "category": "Books",
+    "date": "2025-09-23",
+    "createdAt": "2025-09-23T09:00:00.000Z",
+    "updatedAt": "2025-09-23T09:00:00.000Z"
+  },
+  {
+    "id": "rec_0003",
+    "description": "Bus pass monthly",
+    "amount": "45.00",
+    "category": "Transport",
+    "date": "2025-09-20",
+    "createdAt": "2025-09-20T08:00:00.000Z",
+    "updatedAt": "2025-09-20T08:00:00.000Z"
+  },
+  {
+    "id": "rec_0004",
+    "description": "Coffee with friends",
+    "amount": "8.75",
+    "category": "Entertainment",
+    "date": "2025-09-28",
+    "createdAt": "2025-09-28T14:00:00.000Z",
+    "updatedAt": "2025-09-28T14:00:00.000Z"
+  },
+  {
+    "id": "rec_0005",
+    "description": "Registration fees",
+    "amount": "150.00",
+    "category": "Fees",
+    "date": "2025-09-01",
+    "createdAt": "2025-09-01T08:00:00.000Z",
+    "updatedAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "rec_0006",
+    "description": "Grocery shopping",
+    "amount": "34.20",
+    "category": "Food",
+    "date": "2025-09-27",
+    "createdAt": "2025-09-27T11:00:00.000Z",
+    "updatedAt": "2025-09-27T11:00:00.000Z"
+  },
+  {
+    "id": "rec_0007",
+    "description": "Notebook and pens",
+    "amount": "6.99",
+    "category": "Books",
+    "date": "2025-09-15",
+    "createdAt": "2025-09-15T10:00:00.000Z",
+    "updatedAt": "2025-09-15T10:00:00.000Z"
+  },
+  {
+    "id": "rec_0008",
+    "description": "Cinema ticket",
+    "amount": "11.00",
+    "category": "Entertainment",
+    "date": "2025-09-21",
+    "createdAt": "2025-09-21T19:00:00.000Z",
+    "updatedAt": "2025-09-21T19:00:00.000Z"
+  },
+  {
+    "id": "rec_0009",
+    "description": "Taxi to airport",
+    "amount": "27.50",
+    "category": "Transport",
+    "date": "2025-09-10",
+    "createdAt": "2025-09-10T06:00:00.000Z",
+    "updatedAt": "2025-09-10T06:00:00.000Z"
+  },
+  {
+    "id": "rec_0010",
+    "description": "Printing assignment",
+    "amount": "2.80",
+    "category": "Fees",
+    "date": "2025-09-29",
+    "createdAt": "2025-09-29T12:00:00.000Z",
+    "updatedAt": "2025-09-29T12:00:00.000Z"
+  }
+]
